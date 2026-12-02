@@ -1,0 +1,134 @@
+
+# SMART PHARMACY MANAGEMENT SYSTEM
+
+medicines = []
+
+while True:
+    print("\n" + "=" * 45)
+    print("    SMART PHARMACY MANAGEMENT SYSTEM")
+    print("=" * 45)
+  
+    print("1. Add Medicine")
+    print("2. Display Medicines")
+    print("3. Search Medicine")
+    print("4. Sell Medicine")
+    print("5. Remaining Stock")
+    print("6. Exit")
+
+    print("-" * 45)
+
+    choice = input("Enter your choice: ")
+
+    # ADD MEDICINE
+    if choice == "1":
+
+        print("\n------------- ADD MEDICINE --------------")
+        print("                                    ")
+
+        name = input("Medicine Name: ")
+        price = float(input("Medicine Price: "))
+        quantity = int(input("Enter Quantity: "))
+        supplier = input("Supplier Name: ")
+        purchase_date = input("Purchase Date (DD-MM-YYYY): ")
+        expiry_date = input("Expiry Date (DD-MM-YYYY): ")
+
+        medicines.append({
+            "name": name,
+            "price": price,
+            "quantity": quantity,
+            "supplier": supplier,
+            "purchase_date": purchase_date,
+            "expiry_date": expiry_date
+        })
+
+        print("\nMedicine Added Successfully!")
+
+    # DISPLAY MEDICINES
+    elif choice == "2":
+
+        print("\n------------ MEDICINE INVENTORY ------------")
+
+        for m in medicines:
+            print("\nName:", m["name"])
+            print("Price:", m["price"])
+            print("Quantity:", m["quantity"])
+            print("Supplier:", m["supplier"])
+            print("Purchase Date:", m["purchase_date"])
+            print("Expiry Date:", m["expiry_date"])
+
+    # SEARCH MEDICINE
+    elif choice == "3":
+
+        print("\n------------ SEARCH MEDICINE -------------")
+        print("                                             ")
+
+        search = input("Enter Medicine Name: ")
+        found = False
+
+        for m in medicines:
+            if m["name"].lower() == search.lower():
+                print("\nMEDICINE FOUND")
+                print("Price:", m["price"])
+                print("Quantity:", m["quantity"])
+                found = True
+
+        if not found:
+            print("\nMedicine Not Found!")
+
+    # SELL MEDICINE
+    elif choice == "4":
+
+        name = input("Enter Medicine Name: ")
+        qty = int(input("Enter Quantity: "))
+
+        found = False
+
+        for m in medicines:
+
+            if m["name"].lower() == name.lower():
+                found = True
+
+                if qty <= m["quantity"] and qty > 0:
+
+                    total = qty * m["price"]
+                    m["quantity"] -= qty
+
+                    print("\n" + "=" * 40)
+                    print("             CUSTOMER BILL")
+                    print("=" * 40)
+
+                    print("Medicine Name :", m["name"])
+                    print("Price         : Rs.", m["price"])
+                    print("Quantity      :", qty)
+
+                    print("-" * 40)
+                    print("TOTAL BILL    : Rs.", round(total, 2))
+                    print("=" * 40)
+
+                    print("\nMedicine Sold Successfully!")
+
+                else:
+                    print("Insufficient Stock!")
+
+        if not found:
+            print("Medicine Not Found!")
+
+    # REMAINING STOCK
+    elif choice == "5":
+
+        print("\n--------- REMAINING STOCK REPORT ---------")
+
+        for m in medicines:
+            print("\nMedicine Name:", m["name"])
+            print("Remaining Quantity:", m["quantity"])
+
+        print("\n------------------------------------------")
+
+    # EXIT
+    elif choice == "6":
+
+        print("Thank You! Visit again)
+        break
+
+    else:
+        print("Invalid Choice!")
