@@ -1,4 +1,3 @@
-
 # SMART PHARMACY MANAGEMENT SYSTEM
 
 medicines = []
@@ -7,7 +6,7 @@ while True:
     print("\n" + "=" * 45)
     print("    SMART PHARMACY MANAGEMENT SYSTEM")
     print("=" * 45)
-  
+
     print("1. Add Medicine")
     print("2. Display Medicines")
     print("3. Search Medicine")
@@ -26,8 +25,27 @@ while True:
         print("                                    ")
 
         name = input("Medicine Name: ")
-        price = float(input("Medicine Price: "))
-        quantity = int(input("Enter Quantity: "))
+
+        while True:
+            try:
+                price = float(input("Medicine Price: "))
+                if price > 0:
+                    break
+                else:
+                    print("Invalid Input! Enter a positive price.")
+            except ValueError:
+                print("Invalid Input! Please enter a number.")
+
+        while True:
+            try:
+                quantity = int(input("Enter Quantity: "))
+                if quantity > 0:
+                    break
+                else:
+                    print("Invalid Input! Enter a positive quantity.")
+            except ValueError:
+                print("Invalid Input! Please enter a number.")
+
         supplier = input("Supplier Name: ")
         purchase_date = input("Purchase Date (DD-MM-YYYY): ")
         expiry_date = input("Expiry Date (DD-MM-YYYY): ")
@@ -79,7 +97,16 @@ while True:
     elif choice == "4":
 
         name = input("Enter Medicine Name: ")
-        qty = int(input("Enter Quantity: "))
+
+        while True:
+            try:
+                qty = int(input("Enter Quantity: "))
+                if qty > 0:
+                    break
+                else:
+                    print("Invalid Input! Enter a positive quantity.")
+            except ValueError:
+                print("Invalid Input! Please enter a number.")
 
         found = False
 
@@ -127,7 +154,7 @@ while True:
     # EXIT
     elif choice == "6":
 
-        print("Thank You! Visit again)
+        print("Thank You! Visit again")
         break
 
     else:
